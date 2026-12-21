@@ -222,3 +222,43 @@ a { color: inherit; }
 .account_menu>div strong { display: block; padding: 8px 10px; color: #252547; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account_menu a,.account_menu button { display: block; width: 100%; padding: 10px; color: #535d71; text-decoration: none; text-align: left; background: none; border: 0; font: inherit; cursor: pointer; }
 .account_menu a:hover,.account_menu button:hover { background: #ededfa; }
+
+
+/* Chế độ màu được dùng chung cho các trang công khai và khu vực nghiệp vụ. */
+.theme_toggle { position: fixed; left: 20px; bottom: 20px; z-index: 50; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid #c7cbe0; border-radius: 50%; background: #fff; color: #34415e; font-size: 19px; line-height: 1; box-shadow: 0 4px 16px #17203024; }
+.theme_toggle:hover { background: #eceeff; }
+[data-theme="dark"] { color-scheme: dark; color: #e2e7f2; background: #111827; }
+[data-theme="dark"] .brand strong, [data-theme="dark"] .site_header .main_navigation a,
+[data-theme="dark"] .public_main h2, [data-theme="dark"] .specialty_section h1,
+[data-theme="dark"] .doctor_info h1, [data-theme="dark"] .account_card dd { color: #edf1ff; }
+[data-theme="dark"] .brand small, [data-theme="dark"] .doctor_card_action { color: #b8baff; }
+[data-theme="dark"] .theme_toggle { background: #202b3d; color: #f0f2ff; border-color: #61708a; }
+[data-theme="dark"] .theme_toggle:hover { background: #303a52; }
+[data-theme="dark"] .auth_card, [data-theme="dark"] .doctor_card,
+[data-theme="dark"] .admin_form, [data-theme="dark"] .doctor_result_form,
+[data-theme="dark"] .workspace_table, [data-theme="dark"] .dashboard_counts article,
+[data-theme="dark"] .specialty_admin_grid article, [data-theme="dark"] .specialty_add,
+[data-theme="dark"] .account_menu>div { background: #202b3d; color: #e2e7f2; border-color: #435069; }
+[data-theme="dark"] .workspace_main, [data-theme="dark"] .admin_result_panel,
+[data-theme="dark"] .doctor_calendar, [data-theme="dark"] .calendar_week { background: #182233; color: #e2e7f2 !important; }
+[data-theme="dark"] .workspace_sidebar a, [data-theme="dark"] .doctor_card p,
+[data-theme="dark"] .appointment_info p, [data-theme="dark"] .appointment_status,
+[data-theme="dark"] .profile_field, [data-theme="dark"] .profile_email,
+[data-theme="dark"] .profile_content h2, [data-theme="dark"] .admin_form label,
+[data-theme="dark"] .admin_appointment_row p, [data-theme="dark"] .doctor_result_form .form_hint,
+[data-theme="dark"] .calendar_week th, [data-theme="dark"] .dashboard_counts strong,
+[data-theme="dark"] .account_menu>div strong, [data-theme="dark"] .account_menu a,
+[data-theme="dark"] .account_menu button, [data-theme="dark"] .slot_options legend { color: #c6d0e0; }
+[data-theme="dark"] .workspace_sidebar a[aria-current=page], [data-theme="dark"] .account_menu a:hover,
+[data-theme="dark"] .account_menu button:hover, [data-theme="dark"] .filter_option.selected,
+[data-theme="dark"] .slot_options .selected_slot { background: #343c64; color: #f1f2ff; }
+[data-theme="dark"] .soft_button { background: #343f66; color: #f1f2ff; }
+[data-theme="dark"] .soft_button:hover { background: #495782; }
+[data-theme="dark"] input:not([type=radio]):not([type=checkbox]), [data-theme="dark"] textarea, [data-theme="dark"] select { background: #111b2b; color: #f1f5ff; border-color: #61708a; }
+[data-theme="dark"] input::placeholder, [data-theme="dark"] textarea::placeholder { color: #b0bbcb; }
+[data-theme="dark"] .form_error, [data-theme="dark"] .field_error, [data-theme="dark"] .global_error { color: #ff9b9e; }
+[data-theme="dark"] .form_notice, [data-theme="dark"] .appointment_status.completed { color: #87e4aa; }
+[data-theme="dark"] .schedule_delete_confirmation { background: #492e34; border-color: #a55e67; }
+[data-theme="dark"] .schedule_delete_confirmation h3 { color: #ffc4c4; }
+[data-theme="dark"] .calendar_week td a, [data-theme="dark"] .calendar_row a { background: #363f71; color: #eef0ff; }
+[data-theme="dark"] button:focus-visible, [data-theme="dark"] a:focus-visible { outline-color: #bec1ff; }

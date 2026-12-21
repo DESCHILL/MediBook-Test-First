@@ -32,3 +32,5 @@ Dùng Node 24, SQL Server và ODBC Driver 18. Tại thư mục gốc chạy npm 
 - Readiness trên http://127.0.0.1:3000/api/health/ready
 - Tra cứu, hồ sơ, đặt lịch, check in, nhập/sửa và chốt kết quả khám, xem/in kết quả và quản trị đều dùng API/SQL Server. SMTP tùy chọn cho việc gửi thư.
 - Chạy npm run test:unit, npm test và npm run build. Với database thử riêng, đặt RUN_DATABASE_TESTS=true và chạy npm run test:database.
+
+Giao diện có nút tròn Sáng/Tối ở góc dưới bên trái. Lựa chọn được lưu trong trình duyệt.
