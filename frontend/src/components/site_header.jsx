@@ -1,6 +1,15 @@
+import { useEffect as use_effect, useState as use_state } from 'react';
+import { read_theme, next_theme, save_theme } from '../theme.js';
 import Site_logo from './site_logo.jsx';
 
 export default function site_header({ account, loading, path, logout, pending }) {
+    const [theme, set_theme] = use_state(() => {
+        try { return read_theme(localStorage); } catch { return 'light'; }
+    });
+    use_effect(() => {
+        document.documentElement.dataset.theme = theme;
+        try { save_theme(localStorage, theme); } catch { /* Trình duyệt có thể chặn quyền truy cập lưu trữ. */ }
+    }, [theme]);
     const workspace=path.startsWith('/quan_tri')||['/bac_si/lich_hen','/bac_si/benh_nhan'].includes(path);
     return <header className={`site_header ${workspace?'workspace_header':''}`}>
         <a className="brand_link" href="/" aria-label="DoctorSewa - Trang chủ"><Site_logo /></a>
@@ -9,6 +18,9 @@ export default function site_header({ account, loading, path, logout, pending })
             <a href="/bac_si" aria-current={path.startsWith('/bac_si') || path === '/chuyen_khoa' ? 'page' : undefined}>BÁC SĨ VÀ CHUYÊN KHOA</a>
             <a href="/lich_hen" aria-current={path === '/lich_hen' ? 'page' : undefined}>QUẢN LÝ LỊCH HẸN</a>
         </nav>}
+        <button type="button" className="theme_toggle" aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'} onClick={() => set_theme(next_theme(theme))}>
+            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+        </button>
         {account ? <details className="account_menu"><summary className="account_button" aria-label={`Tài khoản ${account.ho_ten}`}>Tài khoản <span aria-hidden="true">▾</span></summary><div><strong>{account.ho_ten}</strong><a href="/tai_khoan">Hồ sơ cá nhân</a><a href={account.vai_tro==='ADMIN'?'/quan_tri':account.vai_tro==='BAC_SI'?'/bac_si/lich_hen':'/lich_hen'}>{account.vai_tro==='ADMIN'?'Trang quản trị':'Quản lý lịch hẹn'}</a><button disabled={pending} onClick={logout}>Đăng xuất</button></div></details> :
             <a className="header_button" href="/dang_ky" aria-disabled={loading ? 'true' : undefined}>Tạo tài khoản</a>}
     </header>;
