@@ -1,3 +1,4 @@
+
 export function create_auth_repository(database) {
     async function create_patient(input) {
         const pool = await database.get_pool();
@@ -20,7 +21,7 @@ export function create_auth_repository(database) {
     }
     async function find_by_email(email) {
         const pool = await database.get_pool();
-        const result = await pool.request().input('email', email).query(`SELECT CONVERT(varchar(20),tai_khoan_id) AS tai_khoan_id,email,ho_ten,vai_tro,mat_khau_hash,hoat_dong FROM dbo.TaiKhoan WHERE email=@email;`);
+        const result = await pool.request().input('email', email).query(`SELECT CONVERT(varchar(20),tai_khoan_id) AS tai_khoan_id,email,ho_ten,vai_tro,mat_khau_hash,hoat_dong,email_xac_minh_luc FROM dbo.TaiKhoan WHERE email=@email;`);
         return result.recordset[0];
     }
     async function create_session(session_id, account_id) {
@@ -33,7 +34,7 @@ export function create_auth_repository(database) {
     async function find_session(session_id, account_id) {
         const pool = await database.get_pool();
         const result = await pool.request().input('session_id', session_id).input('account_id', account_id).query(`
-            SELECT CONVERT(varchar(20),a.tai_khoan_id) AS tai_khoan_id,a.email,a.ho_ten,a.vai_tro,a.hoat_dong
+            SELECT CONVERT(varchar(20),a.tai_khoan_id) AS tai_khoan_id,a.email,a.ho_ten,a.vai_tro,a.hoat_dong,a.email_xac_minh_luc
             FROM dbo.PhienDangNhap s INNER JOIN dbo.TaiKhoan a ON a.tai_khoan_id=s.tai_khoan_id
             WHERE s.phien_id=@session_id AND s.tai_khoan_id=@account_id AND s.het_han_luc>SYSUTCDATETIME();
         `);

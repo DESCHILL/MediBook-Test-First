@@ -52,7 +52,7 @@ export function create_app(database, { auth_config = {}, auth_repository, catalo
     app.use('/api/admin/doctors',create_schedule_routes(create_schedule_controller(create_schedule_service(create_schedule_repository(database))),auth_service,auth_config));
     app.use('/api/profile',create_profile_routes(create_profile_controller(create_profile_service(create_profile_repository(database))),auth_service,auth_config));
     app.use('/api/doctor',create_doctor_routes(create_doctor_controller(create_doctor_service(create_doctor_repository(database))),auth_service,auth_config));
-    app.use('/api/admin',create_admin_routes(create_admin_controller(create_admin_service(create_admin_repository(database))),auth_service,auth_config));
+    app.use('/api/admin',create_admin_routes(create_admin_controller(create_admin_service(create_admin_repository(database),auth_config)),auth_service,auth_config));
     const repository = create_health_repository(database);
     const service = create_health_service(repository);
     const controller = create_health_controller(service);

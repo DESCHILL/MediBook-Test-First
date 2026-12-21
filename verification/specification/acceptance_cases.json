@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "sources": [
+    "docs/requirements/auth_srs.md AUTH07",
+    "docs/requirements/catalog_srs.md CAT03 CAT04",
+    "Yêu cầu người dùng: admin chỉ xóa ngày chưa có bất kỳ lịch hẹn"
+  ],
+  "api_cases": [
+    {
+      "id": "AUTH-01",
+      "group": "access",
+      "path": "/api/admin/dashboard",
+      "status": 401
+    },
+    {
+      "id": "AUTH-02",
+      "group": "access",
+      "path": "/api/doctor/appointments",
+      "status": 401
+    },
+    {
+      "id": "AUTH-03",
+      "group": "access",
+      "path": "/api/appointments",
+      "status": 401
+    },
+    {
+      "id": "AUTH-04",
+      "group": "access",
+      "path": "/api/profile",
+      "status": 401
+    },
+    {
+      "id": "CAT-01",
+      "group": "catalog",
+      "path": "/api/doctors/abc",
+      "status": 400
+    },
+    {
+      "id": "CAT-02",
+      "group": "catalog",
+      "path": "/api/doctors/0",
+      "status": 400
+    },
+    {
+      "id": "CAT-03",
+      "group": "catalog",
+      "path": "/api/doctors?page=0",
+      "status": 400
+    },
+    {
+      "id": "CAT-04",
+      "group": "catalog",
+      "path": "/api/doctors?page_size=25",
+      "status": 400
+    }
+  ],
+  "pending_cases": [],
+  "related_integration_cases": [
+    {
+      "id": "APT-01",
+      "source": "backend/tests/appointment_database_test.js",
+      "requirement": "Một khung giờ chỉ nhận được một lượt đặt đồng thời."
+    },
+    {
+      "id": "DOC-01",
+      "source": "backend/tests/appointment_database_test.js",
+      "requirement": "Bác sĩ phụ trách lưu và sửa khi đã check in. Bệnh nhân và admin đọc nội dung sau khi hoàn tất."
+    },
+    {
+      "id": "SCH-01",
+      "source": "backend/tests/appointment_database_test.js",
+      "requirement": "Ngày bác sĩ không có lịch hẹn → Admin xóa lịch ngày → Xóa thành công, danh sách cập nhật"
+    },
+    {
+      "id": "SCH-02",
+      "source": "backend/tests/appointment_database_test.js",
+      "requirement": "Ngày có lịch hẹn kể cả đã hủy → Admin xóa lịch ngày → 409, dữ liệu không thay đổi"
+    }
+  ]
+}
