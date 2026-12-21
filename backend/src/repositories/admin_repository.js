@@ -70,5 +70,5 @@ export function create_admin_repository(database) {
         const result=await pool.request().input('id',id).query('DELETE dbo.ChuyenKhoa WHERE chuyen_khoa_id=@id;');
         return result.rowsAffected[0]>0;
     }
-    return {dashboard,appointments,cancel,doctors,create_doctor,specialties,save_specialty,delete_specialty};
+    return {dashboard,appointments,cancel,check_in,doctors,create_doctor,specialties,save_specialty,delete_specialty};
 }
