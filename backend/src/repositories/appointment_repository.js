@@ -8,7 +8,7 @@ export function create_appointment_repository(database) {
                 CONVERT(varchar(20),b.bac_si_id) bac_si_id,a.ho_ten, c.ten_chuyen_khoa,b.dia_chi_kham,b.anh_dai_dien,
                 CONVERT(varchar(19),k.bat_dau_luc,126)+'+07:00' bat_dau_luc,
                 CONVERT(varchar(19),k.ket_thuc_luc,126)+'+07:00' ket_thuc_luc,
-                h.trang_thai,q.noi_dung ket_qua,
+                h.trang_thai,CASE WHEN h.trang_thai=N'Đã khám' THEN q.noi_dung END ket_qua,
                 CONVERT(bit,CASE WHEN h.trang_thai=N'Đã đặt' AND k.bat_dau_luc>${local_now} THEN 1 ELSE 0 END) co_the_huy
             FROM dbo.LichHen h JOIN dbo.BenhNhan p ON p.benh_nhan_id=h.benh_nhan_id
             JOIN dbo.KhungGioKham k ON k.khung_gio_id=h.khung_gio_id
@@ -53,6 +53,12 @@ export function create_appointment_repository(database) {
                 UPDATE dbo.KhungGioKham SET so_cho_da_dat=so_cho_da_dat+1 WHERE khung_gio_id=@slot_id;
                 INSERT dbo.LichHen(benh_nhan_id,khung_gio_id,dat_luc) VALUES(@patient_id,@slot_id,${local_now});
                 DECLARE @new_id bigint=SCOPE_IDENTITY();
+                DECLARE @email_data nvarchar(max)=(SELECT CONVERT(varchar(20),@new_id) lich_hen_id,a.ho_ten bac_si,c.ten_chuyen_khoa chuyen_khoa,
+                    b.dia_chi_kham dia_chi,CONVERT(varchar(19),k.bat_dau_luc,126)+'+07:00' bat_dau_luc
+                    FROM dbo.KhungGioKham k JOIN dbo.BacSi b ON b.bac_si_id=k.bac_si_id
+                    JOIN dbo.TaiKhoan a ON a.tai_khoan_id=b.tai_khoan_id JOIN dbo.ChuyenKhoa c ON c.chuyen_khoa_id=b.chuyen_khoa_id
+                    WHERE k.khung_gio_id=@slot_id FOR JSON PATH,WITHOUT_ARRAY_WRAPPER);
+                INSERT dbo.HangDoiEmail(tai_khoan_id,loai,du_lieu) VALUES(@account_id,'BOOKING',@email_data);
                 COMMIT;
                 SELECT CONVERT(varchar(20),@new_id) lich_hen_id;
             END TRY

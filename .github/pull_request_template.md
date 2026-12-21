@@ -10,4 +10,4 @@
 
 ## Duyệt
 
-Người duyệt đối chiếu expected với nghiệp vụ, đọc diff và kiểm tra trạng thái CI trước khi Approve.
+Đối chiếu expected, diff và hai check bắt buộc. Repo hợp nhất theo kết quả CI khi kiểm thử/build và staging đều đạt.

@@ -24,4 +24,13 @@ MediBook là website đặt lịch khám cho bệnh nhân, bác sĩ và quản t
 | 7 | Quản trị, check in, xem và in kết quả | ADM01 |
 | 8 | Kiểm thử tích hợp và bàn giao | REL01 |
 
-Các ca của đợt sau là yêu cầu để triển khai tiếp. Test SQL chạy riêng với dữ liệu thử và cấu hình phù hợp. Kết quả CI của đợt 1 chỉ áp dụng cho phạm vi đã thực thi. Môi trường staging tồn tại trong thời gian job chạy. Chưa cấu hình hosting production.
+Các nhánh và PR của tám đợt lưu riêng lịch sử test trước và commit tích hợp sau. Test SQL chạy riêng với dữ liệu thử và cấu hình phù hợp. CI chạy toàn bộ backend/tests và bộ kiểm thử độc lập trong verification. Môi trường staging tồn tại trong thời gian job chạy. Chưa cấu hình hosting production.
+
+## Chạy toàn bộ website
+
+Dùng Node 24, SQL Server và ODBC Driver 18. Tại thư mục gốc chạy npm ci và npm run setup:auth. Tạo database mới theo database/README.md, chạy các migration 03, 04, 05 theo thứ tự và cấu hình kết nối trong backend/.env. Sau khi npm run check:database thành công, mở hai terminal chạy npm run dev:backend và npm run dev:frontend. Trên Windows cũng có thể chạy ./scripts/start_project.ps1.
+
+- Website trên http://127.0.0.1:5173
+- Readiness trên http://127.0.0.1:3000/api/health/ready
+- Tra cứu, hồ sơ, đặt lịch, check in, nhập/sửa và chốt kết quả khám, xem/in kết quả và quản trị đều dùng API/SQL Server. SMTP tùy chọn cho việc gửi thư.
+- Chạy npm run test:unit, npm test và npm run build. Với database thử riêng, đặt RUN_DATABASE_TESTS=true và chạy npm run test:database.
