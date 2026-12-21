@@ -55,22 +55,7 @@
       "status": 400
     }
   ],
-  "pending_cases": [
-    {
-      "id": "SCH-01",
-      "given": "Ngày bác sĩ không có lịch hẹn",
-      "when": "Admin xóa lịch ngày",
-      "then": "Xóa thành công, danh sách cập nhật",
-      "status": "PENDING_DATABASE_FIXTURE"
-    },
-    {
-      "id": "SCH-02",
-      "given": "Ngày có lịch hẹn kể cả đã hủy",
-      "when": "Admin xóa lịch ngày",
-      "then": "409, dữ liệu không thay đổi",
-      "status": "PENDING_DATABASE_FIXTURE"
-    }
-  ],
+  "pending_cases": [],
   "related_integration_cases": [
     {
       "id": "APT-01",
@@ -81,6 +66,16 @@
       "id": "DOC-01",
       "source": "backend/tests/appointment_database_test.js",
       "requirement": "Bác sĩ phụ trách lưu và sửa khi đã check in. Bệnh nhân và admin đọc nội dung sau khi hoàn tất."
+    },
+    {
+      "id": "SCH-01",
+      "source": "backend/tests/appointment_database_test.js",
+      "requirement": "Ngày bác sĩ không có lịch hẹn → Admin xóa lịch ngày → Xóa thành công, danh sách cập nhật"
+    },
+    {
+      "id": "SCH-02",
+      "source": "backend/tests/appointment_database_test.js",
+      "requirement": "Ngày có lịch hẹn kể cả đã hủy → Admin xóa lịch ngày → 409, dữ liệu không thay đổi"
     }
   ]
 }

@@ -7,6 +7,8 @@ import { create_appointment_repository } from '../src/repositories/appointment_r
 import { create_appointment_service } from '../src/services/appointment_service.js';
 import {create_doctor_service} from '../src/services/doctor_service.js';
 import {create_doctor_repository} from '../src/repositories/doctor_repository.js';
+import { create_schedule_service } from '../src/services/schedule_service.js';
+import { create_schedule_repository } from '../src/repositories/schedule_repository.js';
 import {create_admin_service} from '../src/services/admin_service.js';
 import {create_admin_repository} from '../src/repositories/admin_repository.js';
 import {create_profile_service} from '../src/services/profile_service.js';
@@ -41,9 +43,15 @@ test('SQL thật: đặt đồng thời chỉ một người thành công, kiể
             DECLARE @admin bigint=SCOPE_IDENTITY();
             UPDATE dbo.TaiKhoan SET email_xac_minh_luc=SYSUTCDATETIME() WHERE tai_khoan_id IN (@patient,@other,@doctor_account);
             COMMIT;
-            SELECT CONVERT(varchar(20),@slot) slot_id,CONVERT(varchar(20),@patient) patient_id,CONVERT(varchar(20),@other) other_id,CONVERT(varchar(20),@doctor_account) doctor_account,CONVERT(varchar(20),@specialty) specialty_id,CONVERT(varchar(20),@admin) admin_id;
+            SELECT CONVERT(varchar(20),@doctor) doctor_id, CONVERT(varchar(10),@start,23) appointment_day, CONVERT(varchar(10),DATEADD(day,1,@start),23) free_day, CONVERT(varchar(20),@slot) slot_id,CONVERT(varchar(20),@patient) patient_id,CONVERT(varchar(20),@other) other_id,CONVERT(varchar(20),@doctor_account) doctor_account,CONVERT(varchar(20),@specialty) specialty_id,CONVERT(varchar(20),@admin) admin_id;
         `);
         const fixture = setup.recordset[0];
+        const schedule = create_schedule_service(create_schedule_repository(database));
+        await schedule.create(fixture.doctor_id, {ngay: fixture.free_day, gio_bat_dau: '08:00', gio_ket_thuc: '09:00'});
+        const free = await schedule.list_day(fixture.doctor_id, fixture.free_day);
+        assert.deepEqual(free.items.map(slot => [slot.gio_bat_dau, slot.gio_ket_thuc]), [['08:00','08:30'], ['08:30','09:00']]);
+        await schedule.delete_day(fixture.doctor_id, fixture.admin_id, {ngay: fixture.free_day});
+        assert.deepEqual((await schedule.list_day(fixture.doctor_id, fixture.free_day)).items, []);
         const service = create_appointment_service(create_appointment_repository(database));
         const attempts = await Promise.allSettled([service.book(fixture.patient_id, { khung_gio_id: fixture.slot_id }), service.book(fixture.other_id, { khung_gio_id: fixture.slot_id })]);
         assert.equal(attempts.filter((item) => item.status === 'fulfilled').length, 1);
@@ -58,6 +66,10 @@ test('SQL thật: đặt đồng thời chỉ một người thành công, kiể
         assert.equal((await service.list(other)).items.length, 0);
         await assert.rejects(service.cancel(other, id), { status: 404 });
         await service.cancel(owner, id);
+        const before_delete = await schedule.list_day(fixture.doctor_id, fixture.appointment_day);
+        assert.equal(before_delete.items.length, 1);
+        await assert.rejects(schedule.delete_day(fixture.doctor_id, fixture.admin_id, {ngay: fixture.appointment_day}), {status: 409});
+        assert.deepEqual(await schedule.list_day(fixture.doctor_id, fixture.appointment_day), before_delete);
         await assert.rejects(service.cancel(owner, id), { status: 409 });
         const rebook=await service.book(other, { khung_gio_id: fixture.slot_id });
         const admin=create_admin_service(create_admin_repository(database));
