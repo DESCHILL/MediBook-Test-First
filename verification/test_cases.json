@@ -1,0 +1,138 @@
+[
+  {
+    "id": "AUTH01",
+    "dot": 1,
+    "vai_tro": "Khách",
+    "dieu_kien": "Email mới và dữ liệu hợp lệ",
+    "thao_tac": "Đăng ký bệnh nhân",
+    "ky_vong": "201, tạo hồ sơ bệnh nhân và ẩn mật khẩu đã băm"
+  },
+  {
+    "id": "AUTH02",
+    "dot": 1,
+    "vai_tro": "Khách",
+    "dieu_kien": "Email đã đăng ký",
+    "thao_tac": "Đăng ký lại cùng email",
+    "ky_vong": "409, không tạo thêm tài khoản"
+  },
+  {
+    "id": "AUTH03",
+    "dot": 1,
+    "vai_tro": "Khách",
+    "dieu_kien": "Dữ liệu đăng ký chứa vai_tro ADMIN",
+    "thao_tac": "Gửi biểu mẫu đăng ký",
+    "ky_vong": "400, không cấp đặc quyền"
+  },
+  {
+    "id": "AUTH04",
+    "dot": 1,
+    "vai_tro": "Bệnh nhân",
+    "dieu_kien": "Tài khoản hoạt động",
+    "thao_tac": "Đăng nhập đúng mật khẩu rồi mở tài khoản hiện tại",
+    "ky_vong": "200, cookie HttpOnly và chỉ có thông tin công khai của chính mình"
+  },
+  {
+    "id": "AUTH05",
+    "dot": 1,
+    "vai_tro": "Khách",
+    "dieu_kien": "Sai mật khẩu hoặc email chưa đăng ký",
+    "thao_tac": "Gửi yêu cầu đăng nhập",
+    "ky_vong": "401 cho cả hai trường hợp"
+  },
+  {
+    "id": "AUTH06",
+    "dot": 1,
+    "vai_tro": "Bệnh nhân",
+    "dieu_kien": "Đã đăng nhập",
+    "thao_tac": "Đăng xuất rồi dùng lại phiên cũ",
+    "ky_vong": "204 khi đăng xuất, 401 khi dùng lại phiên"
+  },
+  {
+    "id": "AUTH07",
+    "dot": 1,
+    "vai_tro": "Ba vai trò",
+    "dieu_kien": "Quyền schedule:manage",
+    "thao_tac": "Kiểm tra hàm phân quyền cho từng vai trò",
+    "ky_vong": "Chỉ ADMIN có quyền"
+  },
+  {
+    "id": "AUTH08",
+    "dot": 1,
+    "vai_tro": "Khách",
+    "dieu_kien": "Chưa đăng nhập",
+    "thao_tac": "Truy cập tài khoản hiện tại",
+    "ky_vong": "401"
+  },
+  {
+    "id": "CAT01",
+    "dot": 2,
+    "vai_tro": "Khách",
+    "dieu_kien": "Có bác sĩ ở hai chuyên khoa",
+    "thao_tac": "Lọc theo chuyên khoa",
+    "ky_vong": "Chỉ trả bác sĩ đang hoạt động thuộc chuyên khoa đã chọn"
+  },
+  {
+    "id": "PRO01",
+    "dot": 3,
+    "vai_tro": "Bệnh nhân",
+    "dieu_kien": "Có phiên và hồ sơ",
+    "thao_tac": "Cập nhật thông tin rồi tải lại",
+    "ky_vong": "Chỉ hồ sơ của người đang đăng nhập được thay đổi"
+  },
+  {
+    "id": "SCH01",
+    "dot": 4,
+    "vai_tro": "Admin",
+    "dieu_kien": "Một ca 08:00–09:00 chưa có lịch",
+    "thao_tac": "Sinh khung giờ khám",
+    "ky_vong": "Tạo hai khung 30 phút cho đúng bác sĩ"
+  },
+  {
+    "id": "APT01",
+    "dot": 5,
+    "vai_tro": "Hai bệnh nhân",
+    "dieu_kien": "Một khung còn một chỗ",
+    "thao_tac": "Cùng đặt khung đó",
+    "ky_vong": "Một lượt thành công, lượt còn lại nhận 409"
+  },
+  {
+    "id": "APT02",
+    "dot": 5,
+    "vai_tro": "Bệnh nhân",
+    "dieu_kien": "Có lịch của mình trước giờ khám",
+    "thao_tac": "Hủy rồi tra cứu lại",
+    "ky_vong": "Lịch chuyển Đã hủy và chỗ đặt được giải phóng"
+  },
+  {
+    "id": "DOC01",
+    "dot": 6,
+    "vai_tro": "Bác sĩ phụ trách",
+    "dieu_kien": "Admin đã check in",
+    "thao_tac": "Lưu kết quả, sửa và xác nhận Đã khám",
+    "ky_vong": "Lưu nháp cho phép sửa; sau hoàn tất chỉ còn xem"
+  },
+  {
+    "id": "DOC02",
+    "dot": 6,
+    "vai_tro": "Bác sĩ",
+    "dieu_kien": "Lịch đã hủy",
+    "thao_tac": "Mở danh sách rồi thử cập nhật",
+    "ky_vong": "Không có nút nhập kết quả, API từ chối cập nhật"
+  },
+  {
+    "id": "ADM01",
+    "dot": 7,
+    "vai_tro": "Admin",
+    "dieu_kien": "Lịch đã đặt",
+    "thao_tac": "Check in rồi bác sĩ hoàn tất kết quả",
+    "ky_vong": "Admin xem và in được kết quả sau khi bác sĩ hoàn tất"
+  },
+  {
+    "id": "REL01",
+    "dot": 8,
+    "vai_tro": "Người duyệt",
+    "dieu_kien": "PR đã qua CI và được duyệt",
+    "thao_tac": "Hợp nhất rồi kiểm tra bản giao",
+    "ky_vong": "CD chuyển đúng artifact đã kiểm thử sang môi trường demo và kiểm tra qua HTTP"
+  }
+]

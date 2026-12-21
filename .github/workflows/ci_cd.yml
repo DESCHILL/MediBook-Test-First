@@ -1,0 +1,66 @@
+name: MediBook CI CD
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Kiem thu va build
+    runs-on: windows-latest
+    outputs:
+      built: ${{ steps.build.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Kiểm tra đặc tả của tám đợt
+        run: node --test verification/test_plan_test.mjs
+      - id: scope
+        name: Nhận diện lần khởi tạo chỉ có đặc tả
+        shell: pwsh
+        env:
+          FIRST_PUSH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0000000000000000000000000000000000000000' }}
+        run: |
+          $bootstrap = ($env:FIRST_PUSH -eq 'true') -and !(Test-Path package.json)
+          "application=$((!$bootstrap).ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+      - if: steps.scope.outputs.application == 'true'
+        run: npm ci
+      - if: steps.scope.outputs.application == 'true'
+        name: Unit test và test nghiệp vụ
+        run: |
+          New-Item -ItemType Directory -Force test_results | Out-Null
+          foreach ($required in 'rbac_test.js', 'auth_test.js', 'health_test.js') {
+            if (!(Test-Path "backend/tests/$required")) { throw "Thiếu test $required" }
+          }
+          node --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=test_results/tests.xml "backend/tests/*_test.js"
+      - if: always() && steps.scope.outputs.application == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ket_qua_kiem_thu
+          path: test_results/*.xml
+      - id: build
+        if: steps.scope.outputs.application == 'true'
+        run: npm run build
+      - if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: medibook_frontend
+          path: frontend/dist/
+          if-no-files-found: error
+  staging:
+    name: Trien khai frontend demo
+    needs: verify
+    if: needs.verify.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: medibook_frontend
+          path: release
+      - name: Đưa artifact vào staging tạm và kiểm tra qua HTTP
+        run: python3 scripts/stage_frontend.py release
