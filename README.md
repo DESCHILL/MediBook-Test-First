@@ -1,6 +1,6 @@
 # medibooking
 
-MediBook là website đặt lịch khám cho bệnh nhân, bác sĩ và quản trị viên. Đây là lần xây dựng lại từ đặc tả của đồ án. Bản triển khai có sử dụng lại mã nguồn của MediBook cũ. Lịch sử Git ở đây ghi nhận thứ tự kiểm thử và tích hợp của lần xây dựng lại.
+MediBook là website đặt lịch khám cho bệnh nhân, bác sĩ và quản trị viên.
 
 1. Mở [test case của tám đợt](verification/test_cases.json). Ví dụ AUTH07 quy định chỉ Admin được quản lý lịch làm việc. Ca có mã, vai trò, điều kiện, bước thử và kết quả mong đợi.
 2. Mở [workflow](.github/workflows/ci_cd.yml). Commit khởi tạo chỉ kiểm tra tính đầy đủ của đặc tả. Trên nhánh nghiệp vụ, đẩy commit test trước rồi xem kết quả đỏ trên [Actions](https://github.com/DESCHILL/medibooking/actions). Tiếp theo đẩy code và đối chiếu lần chạy xanh trên cùng nhánh.
