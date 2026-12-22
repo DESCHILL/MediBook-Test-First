@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code • Lập trình và kiểm thử"
+  short_description: "Viết tính năng, sửa lỗi, tái cấu trúc và rà soát mã"
+  default_prompt: "Dùng $code để xử lý yêu cầu trong repo hiện tại, chọn skill chuyên môn, nghiên cứu GitHub khi cần, kiểm thử và báo kết quả."
