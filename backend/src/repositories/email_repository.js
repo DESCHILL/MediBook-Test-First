@@ -67,13 +67,9 @@ export function create_email_repository(database) {
     async function claim(account_id = null) {
         const pool = await database.get_pool();
         return (await pool.request().input('account_id',account_id===null?null:String(account_id)).query(`
-            UPDATE e SET trang_thai='CANCELLED',du_lieu=NULL FROM dbo.HangDoiEmail e
-            WHERE e.trang_thai IN ('PENDING','FAILED') AND e.loai IN ('VERIFY','INVITE_DOCTOR')
-                AND (@account_id IS NULL OR e.tai_khoan_id=@account_id)
-                AND NOT EXISTS(SELECT 1 FROM dbo.XacMinhEmail v WHERE v.tai_khoan_id=e.tai_khoan_id AND v.het_han_luc>SYSUTCDATETIME());
             ;WITH next_email AS (
                 SELECT TOP(1) * FROM dbo.HangDoiEmail WITH(UPDLOCK,READPAST,ROWLOCK)
-                WHERE (@account_id IS NULL OR tai_khoan_id=@account_id) AND
+                WHERE loai='BOOKING' AND (@account_id IS NULL OR tai_khoan_id=@account_id) AND
                     ((trang_thai='PENDING' AND thu_lai_luc<=SYSUTCDATETIME()) OR (trang_thai='SENDING' AND khoa_den_luc<SYSUTCDATETIME()))
                 ORDER BY email_id
             )

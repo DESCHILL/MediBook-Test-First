@@ -1,6 +1,6 @@
 export function create_admin_controller(service){
     async function dashboard(req,res){res.json(await service.dashboard());}
-    async function appointments(req,res){res.json(await service.appointments());}
+    async function appointments(req,res){res.json(await service.appointments(req.query));}
     async function doctors(req,res){res.json(await service.doctors());}
     async function specialties(req,res){res.json(await service.specialties());}
     async function cancel(req,res){await service.cancel(req.auth.account.tai_khoan_id,req.params.id);res.status(204).end();}

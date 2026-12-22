@@ -11,9 +11,9 @@ test('Hàng đợi chỉ gửi BOOKING và giữ nguyên thư xác minh cũ', {s
     try {
         pool=await database.get_pool();
         const account=(await pool.request().input('email',email).query("INSERT dbo.TaiKhoan(email,ho_ten,mat_khau_hash,vai_tro) OUTPUT CONVERT(varchar(20),inserted.tai_khoan_id) id VALUES(@email,N'Kiểm thử','fixture','BENH_NHAN');")).recordset[0];
-        await pool.request().input('id',account.id).query(`
-            INSERT dbo.XacMinhEmail(token_hash,tai_khoan_id,muc_dich,het_han_luc) VALUES(REPLICATE('a',64),@id,'VERIFY',DATEADD(HOUR,1,SYSUTCDATETIME()));
-            INSERT dbo.HangDoiEmail(tai_khoan_id,loai,du_lieu) VALUES(@id,'VERIFY',N'{}'),(@id,'BOOKING',N'{}');`);
+        await pool.request().input('id',account.id).input('token',key.replaceAll('-','').repeat(2)).query(`
+            INSERT dbo.XacMinhEmail(token_hash,tai_khoan_id,muc_dich,het_han_luc) VALUES(@token,@id,'VERIFY',DATEADD(HOUR,1,SYSUTCDATETIME()));
+            INSERT dbo.HangDoiEmail(tai_khoan_id,loai,du_lieu,thu_lai_luc) VALUES(@id,'VERIFY',N'{}',DATEADD(SECOND,-2,SYSUTCDATETIME())),(@id,'BOOKING',N'{}',DATEADD(SECOND,-2,SYSUTCDATETIME()));`);
         const repository=create_email_repository(database);
         const claimed=await repository.claim(account.id);
         assert.equal(claimed.loai,'BOOKING');
