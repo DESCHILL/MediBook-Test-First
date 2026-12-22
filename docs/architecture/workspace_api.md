@@ -22,9 +22,9 @@ Các API riêng kiểm tra JWT, phiên đăng nhập thực, trạng thái tài 
 | POST | /api/admin/doctors/:doctor_id/slots/generate | ADMIN | ngay_bat_dau YYYY-MM-DD, so_ngay 1–31 |
 | POST | /api/uploads | ADMIN | Ảnh PNG/JPEG tối đa 2 MB; trả URL cục bộ |
 
-Tạo bác sĩ nhận ho_ten, email, mat_khau, chuyen_khoa_id, bang_cap, kinh_nghiem, gioi_thieu, dia_chi_kham, anh_dai_dien, phi_kham. Vai trò được ấn định BAC_SI trong Repository. Mật khẩu được băm bcrypt cost 12. Tên và email được kiểm tra; ảnh phải là URL /uploads do API tạo. Email trùng trả 409, chuyên khoa không hợp lệ trả 409.
+Tạo bác sĩ nhận ho_ten, email, mat_khau, chuyen_khoa_id, bang_cap, kinh_nghiem, gioi_thieu, dia_chi_kham, anh_dai_dien, phi_kham. Mật khẩu do Admin nhập được kiểm tra và băm trước khi lưu, bác sĩ có thể đăng nhập không cần xác nhận email. API vẫn hỗ trợ lời mời email khi không cung cấp mật khẩu. Vai trò được ấn định BAC_SI trong Repository. Mật khẩu được băm bcrypt cost 12. Tên và email được kiểm tra; ảnh phải là URL /uploads do API tạo. Email trùng trả 409, chuyên khoa không hợp lệ trả 409.
 
-Ghi kết quả kiểm tra bác sĩ sở hữu lịch, trạng thái Đã đặt và đã tới thời gian bắt đầu. Transaction lưu KetQuaKham đồng thời đổi LichHen thành Đã khám. Chức năng sửa kết quả sau khi hoàn tất không nằm trong phạm vi hiện tại.
+Bác sĩ phụ trách lưu và sửa kết quả khi lịch ở trạng thái Đã check in. Thao tác hoàn tất riêng yêu cầu đã có kết quả và chuyển lịch sang Đã khám. Sau khi hoàn tất, kết quả chỉ được xem. Admin và bệnh nhân chỉ nhận nội dung kết quả sau khi lịch Đã khám.
 
 Sinh slot đọc LichLamViec đang hoạt động, không phụ thuộc DATEFIRST của SQL Server, bỏ khung đã qua và kiểm tra khoảng chồng lấn với slot hiện có. Khóa bác sĩ tuần tự hóa các lần sinh cùng bác sĩ. Khoảng thời gian lưu theo giờ Việt Nam.
 
