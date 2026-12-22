@@ -79,8 +79,18 @@ test('SQL thật: đặt đồng thời chỉ một người thành công, kiể
         const examination=await service.book(owner,{khung_gio_id:fixture.slot_id});
         const doctor=create_doctor_service(create_doctor_repository(database));
         await admin.check_in(fixture.admin_id,examination.lich_hen_id);
+        const doctor_on_day = await doctor.list(fixture.doctor_account,{tu_ngay:fixture.appointment_day,den_ngay:fixture.appointment_day});
+        assert.ok(doctor_on_day.items.some(item=>item.lich_hen_id===examination.lich_hen_id));
+        const doctor_other_day = await doctor.list(fixture.doctor_account,{tu_ngay:fixture.free_day,den_ngay:fixture.free_day});
+        assert.ok(doctor_other_day.items.every(item=>item.lich_hen_id!==examination.lich_hen_id));
+        assert.deepEqual((await doctor.list(other,{tu_ngay:fixture.appointment_day,den_ngay:fixture.appointment_day})).items,[]);
+
         await doctor.save_result(fixture.doctor_account,examination.lich_hen_id,{noi_dung:'Kết quả giả lập'});
         const appointment_id = examination.lich_hen_id;
+        const on_day = await admin.appointments({tu_ngay:fixture.appointment_day,den_ngay:fixture.appointment_day});
+        assert.ok(on_day.items.some(item=>item.lich_hen_id===appointment_id));
+        const different_day = await admin.appointments({tu_ngay:fixture.free_day,den_ngay:fixture.free_day});
+        assert.ok(different_day.items.every(item=>item.lich_hen_id!==appointment_id));
         const admin_draft = (await admin.appointments()).items.find(item => item.lich_hen_id === appointment_id);
         const patient_draft = (await service.list(owner)).items.find(item => item.lich_hen_id === appointment_id);
         assert.equal(admin_draft.ket_qua, null);

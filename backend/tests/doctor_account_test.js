@@ -21,3 +21,11 @@ test('Mật khẩu bác sĩ không hợp lệ bị từ chối trước khi ghi'
     }
     assert.equal(called, false);
 });
+
+
+test('UC19: Admin không thể tạo bác sĩ nếu thiếu mật khẩu', async () => {
+    let called = false;
+    const service = create_admin_service({create_doctor: async () => {called = true;}});
+    await assert.rejects(service.create_doctor({ho_ten:'Bác sĩ thử', email:'doctor@example.test', chuyen_khoa_id:'1', phi_kham:100}), {status:400});
+    assert.equal(called, false);
+});

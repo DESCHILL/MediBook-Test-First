@@ -12,9 +12,18 @@ function complete_button({item,refresh}) {
 }
 const Complete_button=complete_button;
 function doctor_content({path}) {
-    const state=use_catalog('doctor/appointments');
     const [date,set_date]=use_state(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));
     const patients=path==='/bac_si/benh_nhan';
+    let query='';
+    if (!patients && date) {
+        const start=new Date(`${date}T00:00:00Z`);
+        start.setUTCDate(start.getUTCDate()-(start.getUTCDay()+6)%7);
+        const end=new Date(start);
+        end.setUTCDate(end.getUTCDate()+6);
+        const params=new URLSearchParams({tu_ngay:start.toISOString().slice(0,10),den_ngay:end.toISOString().slice(0,10)});
+        query=`?${params}`;
+    }
+    const state=use_catalog(`doctor/appointments${query}`);
     const items=state.data?.items||[];
     const format_time=(value)=>new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(value));
     return <><h1>{patients?'Danh sách bệnh nhân':'Quản lý lịch hẹn'}</h1><Request_state {...state}/>{patients ? <div className="table_scroll"><table className="workspace_table"><thead><tr><th>Mã BN</th><th>Tên bệnh nhân</th><th>Tuổi</th><th>Thời gian hẹn</th><th>Nhập kết quả khám</th><th>Trạng thái</th></tr></thead><tbody>{items.map((item)=><tr key={item.lich_hen_id}><td>{item.benh_nhan_id}</td><td>{item.ho_ten}</td><td>{item.tuoi??'—'}</td><td>{item.bat_dau_luc.slice(0,10)} · {format_time(item.bat_dau_luc)}</td><td>{item.trang_thai==='Đã check in'?<a className="soft_button compact_button" href={`/bac_si/benh_nhan/${item.lich_hen_id}/ket_qua`}>Nhập kết quả</a>:item.trang_thai==='Đã khám'&&item.ket_qua?<a className="soft_button compact_button" href={`/bac_si/benh_nhan/${item.lich_hen_id}/ket_qua`}>Xem kết quả</a>:<span>—</span>}</td><td><span>{item.trang_thai}</span><Complete_button item={item} refresh={state.retry}/></td></tr>)}</tbody></table>{state.data&&items.length===0&&<p className="request_state">Chưa có bệnh nhân đặt lịch.</p>}</div> : <><label className="calendar_date">Tuần có ngày <input type="date" value={date} onChange={(e)=>set_date(e.target.value)}/></label><Doctor_calendar date={date} items={items}/></> }</>;

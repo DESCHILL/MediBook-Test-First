@@ -26,7 +26,7 @@ test('lịch làm việc kiểm tra bước 30 phút, thứ và khoảng sinh',a
 test('thêm bác sĩ băm mật khẩu và từ chối gán quyền; kết quả khám chặn rỗng',async()=>{
     let stored;const admin=create_admin_service({create_doctor:async(data)=>{stored=data;return {bac_si_id:'1'};}});
     await assert.rejects(admin.create_doctor({vai_tro:'ADMIN'}),{status:400});
-    await admin.create_doctor({ho_ten:'Bác sĩ kiểm thử',email:'doctor@example.test',chuyen_khoa_id:'1',phi_kham:100000});
+    await admin.create_doctor({ho_ten:'Bác sĩ kiểm thử',email:'doctor@example.test',chuyen_khoa_id:'1',phi_kham:100000,mat_khau:'DoctorTest123!'});
     assert.match(stored.mat_khau_hash,/^\$2/);assert.equal(stored.mat_khau,undefined);
     const doctor=create_doctor_service({});await assert.rejects(doctor.save_result('1','2',{noi_dung:'  '}),{status:400});
 });

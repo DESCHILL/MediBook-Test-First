@@ -1,7 +1,7 @@
 import {auth_error} from './auth_service.js';
-import {parse_resource_id} from './resource_id_service.js';
+import {parse_resource_id, parse_date_filter} from './resource_id_service.js';
 export function create_doctor_service(repository) {
-    async function list(id) {return {items:await repository.list(id)};}
+    async function list(id, filter = {}) {return {items:await repository.list(id,parse_date_filter(filter))};}
     async function save_result(account_id,id,body) {
         parse_resource_id(id);
         if (!body || typeof body.noi_dung!=='string' || Object.keys(body).some((key)=>key!=='noi_dung') || !body.noi_dung.trim() || body.noi_dung.trim().length>4000) throw auth_error(400,'INVALID_RESULT','Kết quả khám cần từ 1 đến 4000 ký tự.');

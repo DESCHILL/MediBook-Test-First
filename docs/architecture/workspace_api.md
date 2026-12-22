@@ -22,10 +22,13 @@ Các API riêng kiểm tra JWT, phiên đăng nhập thực, trạng thái tài 
 | POST | /api/admin/doctors/:doctor_id/slots/generate | ADMIN | ngay_bat_dau YYYY-MM-DD, so_ngay 1–31 |
 | POST | /api/uploads | ADMIN | Ảnh PNG/JPEG tối đa 2 MB; trả URL cục bộ |
 
-Tạo bác sĩ nhận ho_ten, email, mat_khau, chuyen_khoa_id, bang_cap, kinh_nghiem, gioi_thieu, dia_chi_kham, anh_dai_dien, phi_kham. Mật khẩu do Admin nhập được kiểm tra và băm trước khi lưu, bác sĩ có thể đăng nhập không cần xác nhận email. API vẫn hỗ trợ lời mời email khi không cung cấp mật khẩu. Vai trò được ấn định BAC_SI trong Repository. Mật khẩu được băm bcrypt cost 12. Tên và email được kiểm tra; ảnh phải là URL /uploads do API tạo. Email trùng trả 409, chuyên khoa không hợp lệ trả 409.
+Tạo bác sĩ nhận ho_ten, email, mat_khau, chuyen_khoa_id, bang_cap, kinh_nghiem, gioi_thieu, dia_chi_kham, anh_dai_dien, phi_kham. Mật khẩu do Admin nhập được kiểm tra và băm trước khi lưu, bác sĩ có thể đăng nhập không cần xác nhận email. Vai trò được ấn định BAC_SI trong Repository. Mật khẩu được băm bcrypt cost 12. Tên và email được kiểm tra; ảnh phải là URL /uploads do API tạo. Email trùng trả 409, chuyên khoa không hợp lệ trả 409.
 
 Bác sĩ phụ trách lưu và sửa kết quả khi lịch ở trạng thái Đã check in. Thao tác hoàn tất riêng yêu cầu đã có kết quả và chuyển lịch sang Đã khám. Sau khi hoàn tất, kết quả chỉ được xem. Admin và bệnh nhân chỉ nhận nội dung kết quả sau khi lịch Đã khám.
 
 Sinh slot đọc LichLamViec đang hoạt động, không phụ thuộc DATEFIRST của SQL Server, bỏ khung đã qua và kiểm tra khoảng chồng lấn với slot hiện có. Khóa bác sĩ tuần tự hóa các lần sinh cùng bác sĩ. Khoảng thời gian lưu theo giờ Việt Nam.
 
 Ảnh lưu trong backend/uploads, tên UUID, không đưa lên Git. Vite proxy /uploads về Backend khi phát triển. Backend kiểm tra loại/chữ ký file và trả nosniff qua helmet. Chỉ dùng ảnh minh họa công khai cho demo.
+
+Danh sách lịch của Admin hỗ trợ tham số tùy chọn `tu_ngay` và `den_ngay` theo YYYY-MM-DD, bao gồm cả hai ngày. Bỏ tham số để xem tất cả. Khoảng ngày sai hoặc đảo ngược trả 400.
+Danh sách lịch của bác sĩ hỗ trợ cùng tham số `tu_ngay`, `den_ngay`; Backend luôn giới hạn theo tài khoản bác sĩ trong phiên. Trang lịch gửi khoảng tuần đang xem, danh sách bệnh nhân có thể tải toàn bộ lịch phụ trách.
