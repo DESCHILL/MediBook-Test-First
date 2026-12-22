@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 import {randomBytes as random_bytes} from 'node:crypto';
 import {prepare_email_verification} from './email_content_service.js';
-import {auth_error} from './auth_service.js';
+import {auth_error, validate_credentials} from './auth_service.js';
 import {parse_resource_id} from './resource_id_service.js';
 function invalid(message,fields) {return auth_error(400,'INVALID_INPUT',message,fields);}
 export function create_admin_service(repository, config = {}) {
@@ -23,7 +23,7 @@ export function create_admin_service(repository, config = {}) {
     async function cancel(account_id,id){parse_resource_id(id);await run(()=>repository.cancel(account_id,id));}
     async function check_in(account_id,id){parse_resource_id(id);await run(()=>repository.check_in(account_id,id));}
     async function create_doctor(body){
-        const keys=['ho_ten','email','chuyen_khoa_id','bang_cap','kinh_nghiem','gioi_thieu','dia_chi_kham','anh_dai_dien','phi_kham'];
+        const keys=['ho_ten','email','mat_khau','chuyen_khoa_id','bang_cap','kinh_nghiem','gioi_thieu','dia_chi_kham','anh_dai_dien','phi_kham'];
         if(!body||Array.isArray(body)||Object.keys(body).some((key)=>!keys.includes(key)))throw invalid('Dữ liệu bác sĩ không hợp lệ.');
         const fields={};
         const limits={ho_ten:150,email:254,bang_cap:250,kinh_nghiem:500,gioi_thieu:4000,dia_chi_kham:500,anh_dai_dien:1000};
@@ -37,8 +37,13 @@ export function create_admin_service(repository, config = {}) {
         if(!Number.isFinite(data.phi_kham)||data.phi_kham<0||data.phi_kham>9999999999.99)fields.phi_kham='Phí khám không hợp lệ.';
         if(Object.keys(fields).length)throw invalid('Vui lòng kiểm tra thông tin bác sĩ.',fields);
         data.chuyen_khoa_id=parse_resource_id(body.chuyen_khoa_id);
-        data.mat_khau_hash=await bcrypt.hash(random_bytes(32).toString('hex'),12);
-        data.verification=prepare_email_verification(config,'INVITE_DOCTOR');
+        if (Object.hasOwn(body, 'mat_khau')) {
+            const credentials = validate_credentials({ho_ten:data.ho_ten, email:data.email, mat_khau:body.mat_khau}, true);
+            data.mat_khau_hash = await bcrypt.hash(credentials.mat_khau, 12);
+        } else {
+            data.mat_khau_hash = await bcrypt.hash(random_bytes(32).toString('hex'), 12);
+            data.verification = prepare_email_verification(config, 'INVITE_DOCTOR');
+        }
         return run(()=>repository.create_doctor(data));
     }
     async function save_specialty(id,body){
