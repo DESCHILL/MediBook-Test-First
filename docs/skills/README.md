@@ -5,10 +5,7 @@
 | Skill | Công dụng | Tài liệu |
 | --- | --- | --- |
 | `code` | Lập trình, sửa lỗi và kiểm tra mã nguồn | [README của skill](https://github.com/DESCHILL/medibooking/blob/main/.agents/skills/code/README.md) |
-| `doc-bc` | Đọc hiểu báo cáo, phân tích nghiệp vụ và đối chiếu sơ đồ | README trong thư mục skill cá nhân trên máy |
-| `lam-bc` | Hỗ trợ xây dựng và chỉnh sửa báo cáo | README trong thư mục skill cá nhân trên máy |
-| `cai` | Kiểm tra và chuẩn bị môi trường, công cụ | README trong thư mục skill cá nhân trên máy |
-| `cai-va-doc-hieu-bao-cao` | Đọc yêu cầu và chuẩn bị môi trường cho dự án Oracle APEX | README trong thư mục skill cá nhân trên máy |
+| `doc-bc` | Đọc và đối chiếu báo cáo với nghiệp vụ và code của MediBook | [README của skill](../../.agents/skills/doc-bc/README.md) |
 | `test` | Lập test case, unit test và kiểm tra CI/CD | [README của skill](../../.agents/skills/test/README.md) |
 
 ## Công cụ hỗ trợ dự án

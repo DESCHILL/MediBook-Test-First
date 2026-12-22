@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đọc hiểu báo cáo"
+  short_description: "Tóm tắt nghiệp vụ, luồng chức năng và kiểm tra sơ đồ UML"
+  default_prompt: "Dùng $doc-bc để đọc và ghi nhớ báo cáo đính kèm, liệt kê nghiệp vụ và luồng chức năng, rồi kiểm tra Use Case, Activity và Sequence."

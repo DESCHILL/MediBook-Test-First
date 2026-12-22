@@ -41,3 +41,11 @@ Khi mới có báo cáo, CI có thể xác nhận mã ca hợp lệ và có tron
 - **GitHub Actions** lưu kết quả theo từng lần chạy và thời hạn lưu artifact của repo. Khi đích GitHub và nhánh đã rõ, skill tự push bộ test trong phạm vi được phép. Triển khai thực tế cần xác định môi trường và quyền triển khai.
 
 Tên tệp có thể theo quy ước hiện tại của dự án. [Đọc quy trình đầy đủ](SKILL.md)
+
+## Ví dụ kiểm thử sau đối chiếu
+
+```text
+$test Dựa trên các sai lệch đã đối chiếu với báo cáo, viết test trước khi sửa nếu khả thi; kiểm tra luồng liên vai trò và báo riêng kết quả local, SQL, trình duyệt và CI.
+```
+
+Ví dụ với lịch khám: kiểm tra check-in, lưu kết quả, hoàn tất và quyền xem theo trạng thái; chỉ ghi đạt những ca thực sự đã chạy thành công.

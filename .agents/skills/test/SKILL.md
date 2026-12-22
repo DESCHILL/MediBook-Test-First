@@ -20,6 +20,12 @@ Chọn skill theo đúng phần việc được giao. Đọc SKILL.md tương �
 
 Lập ánh xạ yêu cầu → mã TC → test tự động → job CI → kết quả gần nhất. So sánh các nhánh hành vi, quyền, điều kiện biên, lỗi và thao tác lặp với test hiện có. Giữ mã ca cũ, tránh sinh lại file và workflow trùng mục đích. Chọn tên và vị trí theo repo, dùng quy ước dưới đây khi dự án chưa có.
 
+## Kiểm thử sau khi đối chiếu báo cáo và code
+
+- Với từng sai lệch được giao sửa, liên kết yêu cầu hoặc UC với ca kiểm thử và viết test thể hiện hành vi mong đợi trước khi sửa nếu khả thi. Ghi rõ khi không thể chạy test thất bại trước, hoặc khi thiếu code hay môi trường.
+- Chọn ca liên vai trò, trạng thái và điều kiện chuyển trạng thái phù hợp nghiệp vụ, kể cả trường hợp chưa đủ điều kiện, đã hủy hoặc thao tác đồng thời. Ví dụ lịch khám: check-in → bác sĩ lưu kết quả → hoàn tất → bệnh nhân và admin xem kết quả; kiểm tra quyền xem trước khi hoàn tất theo yêu cầu dự án.
+- Phân biệt kết quả unit/API cục bộ, SQL tích hợp, trình duyệt và CI trên GitHub; nêu số ca đạt, lỗi, bỏ qua hoặc bị chặn theo từng loại nếu có. Ca bỏ qua không được tính là đạt; không suy ra CI đã chạy hoặc đạt từ kết quả cục bộ.
+
 ## Tạo và cập nhật bộ kiểm thử
 
 - Ghi phạm vi, điều kiện chạy và lệnh tái hiện vào TEST-PLAN.md. Lưu Test Case dạng Markdown trong tests/test-cases/. Mỗi ca có mã ổn định, yêu cầu nguồn, vai trò, tiền điều kiện, dữ liệu, bước thực hiện, kết quả mong đợi, kết quả thực tế, trạng thái và đường dẫn test liên quan. Bỏ qua xuất Excel.

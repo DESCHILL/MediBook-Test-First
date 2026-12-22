@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiểm thử và CI/CD"
+  short_description: "Viết Test Case, bổ sung unit test và lưu kết quả CI/CD"
+  default_prompt: "Dùng $test để rà yêu cầu, cập nhật bộ kiểm thử và CI/CD, chạy thử rồi lưu kết quả và các ca còn chờ."
